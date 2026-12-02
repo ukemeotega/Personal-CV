@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Maker</title>
+<style>
+body{font-family:Arial;padding:15px;background:#f2f2f2}
+input,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:6px}
+button{width:100%;padding:12px;background:black;color:white;border:none;border-radius:6px;font-size:16px}
+#cv{background:white;padding:20px;margin-top:15px;border-radius:8px;display:none}
+#cv h1{margin:0}
+#cv h2{border-bottom:2px solid black;padding-bottom:5px}
+@media print{form,button{display:none} #cv{display:block!important}}
+</style>
+</head>
+<body>
+
+<h2></h2>
+<form id="form">
+<input id="name" placeholder="Full Name" required>
+<input id="title" placeholder="Job Title e.g. Teacher">
+<input id="phone" placeholder="Phone">
+<input id="email" placeholder="Email">
+<input id="address" placeholder="Address">
+<textarea id="about" placeholder="About Me"></textarea>
+<textarea id="skills" placeholder="Skills - separate with comma"></textarea>
+<textarea id="edu" placeholder="Education e.g. SSCE, XYZ School, 2020"></textarea>
+<textarea id="work" placeholder="Work Experience"></textarea>
+<button type="submit">Generate CV</button>
+</form>
+
+<div id="cv">
+<h1 id="cvName"></h1>
+<p id="cvTitle"></p>
+<p id="cvContact"></p>
+<h2>About Me</h2><p id="cvAbout"></p>
+<h2>Skills</h2><p id="cvSkills"></p>
+<h2>Education</h2><p id="cvEdu"></p>
+<h2>Work Experience</h2><p id="cvWork"></p>
+<br><button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<script>
+document.getElementById('form').addEventListener('submit', function(e){
+e.preventDefault();
+document.getElementById('cvName').innerText = document.getElementById('name').value;
+document.getElementById('cvTitle').innerText = document.getElementById('title').value;
+document.getElementById('cvContact').innerText = document.getElementById('phone').value + " | " + document.getElementById('email').value + " | " + document.getElementById('address').value;
+document.getElementById('cvAbout').innerText = document.getElementById('about').value;
+document.getElementById('cvSkills').innerText = document.getElementById('skills').value;
+document.getElementById('cvEdu').innerText = document.getElementById('edu').value;
+document.getElementById('cvWork').innerText = document.getElementById('work').value;
+document.getElementById('cv').style.display = 'block';
+window.scrollTo(0, document.body.scrollHeight);
+});
+</script>
+
+</body>
+</html>
